@@ -7,6 +7,7 @@ Live app: https://sydmnsyshhd-png.github.io/my-money/
 ## Features
 
 - Set a base budget for the current period and split it into fixed allocations (charity, a rotating savings group, and savings).
+- Before any budget exists, the balance card shows a short Arabic prompt with a button that scrolls straight to the budget form.
 - Record extra income and expenses with a title, a category and an amount in Egyptian pounds.
 - Edit or delete any entry from the transaction log.
 - See the remaining balance and a progress bar with the share of the budget used, plus a warning when spending exceeds what is available.
@@ -39,6 +40,6 @@ my-money/
 
 ## Notes
 
-- Interface language: Arabic (RTL). Amounts are formatted with the `ar-EG` locale and shown in Egyptian pounds.
+- Interface language: Arabic (RTL). Amounts are shown in Egyptian pounds with Latin digits (`0`-`9`), while every label and date name stays Arabic.
 - Records are per browser and per device. Clearing the browser's site data removes them.
 - The stored data lives under the `localStorage` key `floosy_finance_v3`.
