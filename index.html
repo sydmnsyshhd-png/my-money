@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>my money </title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>my money <span>.</span></h1>
+        <p>إدارة أموالك بذكاء وهدوء</p>
+      </div>
+      <button id="newPeriodBtn" class="gold-btn">＋ فترة جديدة</button>
+    </header>
+
+    <section class="period-info">
+      <div>
+        <span class="muted">الفترة الحالية</span>
+        <h2 id="periodName">لم يتم تحديد ميزانية</h2>
+      </div>
+      <span class="period-badge" id="periodType">—</span>
+    </section>
+
+    <section class="balance-card">
+      <p>الرصيد المتبقي</p>
+      <h2><span id="remainingBalance">0</span> <small>جنيه</small></h2>
+      <div class="balance-line">
+        <span>نسبة استخدام الميزانية</span>
+        <strong id="usagePercent">0%</strong>
+      </div>
+      <div class="progress">
+        <div id="usageBar"></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>إجمالي الميزانية</span>
+        <strong id="totalBudget">0 ج</strong>
+      </div>
+      <div class="stat-card">
+        <span>إجمالي الدخل الإضافي</span>
+        <strong id="totalIncome">0 ج</strong>
+      </div>
+      <div class="stat-card">
+        <span>إجمالي المصروفات</span>
+        <strong id="totalExpenses">0 ج</strong>
+      </div>
+      <div class="stat-card">
+        <span>التقسيمات الثابتة</span>
+        <strong id="totalFixed">0 ج</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>الميزانية والتقسيمات</h2>
+          <p>حددي المبلغ الأساسي والتقسيمات الثابتة</p>
+        </div>
+      </div>
+
+      <form id="budgetForm">
+        <div class="form-grid">
+          <label>
+            <span>الميزانية الأساسية (جنيه)</span>
+            <input type="number" id="baseBudget" min="0" step="0.01" placeholder="مثال: 5000" required>
+          </label>
+          <label>
+            <span>الصدقة (جنيه)</span>
+            <input type="number" id="charity" min="0" step="0.01" value="0">
+          </label>
+          <label>
+            <span>الجمعية (جنيه)</span>
+            <input type="number" id="association" min="0" step="0.01" value="0">
+          </label>
+          <label>
+            <span>التوفير (جنيه)</span>
+            <input type="number" id="saving" min="0" step="0.01" value="0">
+          </label>
+        </div>
+        <div class="form-footer">
+          <p id="fixedPreview">المتاح بعد التقسيمات: 0 جنيه</p>
+          <button class="gold-btn" type="submit">حفظ الميزانية</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>إضافة عملية جديدة</h2>
+          <p>سجلي أي دخل إضافي أو مصروف</p>
+        </div>
+      </div>
+
+      <form id="transactionForm">
+        <div class="form-grid">
+          <label>
+            <span>نوع العملية</span>
+            <select id="transactionType" required>
+              <option value="expense">مصروف</option>
+              <option value="income">دخل إضافي</option>
+            </select>
+          </label>
+          <label>
+            <span>اسم العملية</span>
+            <input type="text" id="transactionTitle" placeholder="مثال: مواصلات" required>
+          </label>
+          <label>
+            <span>التصنيف</span>
+            <select id="transactionCategory">
+              <option value="طعام">طعام</option>
+              <option value="مواصلات">مواصلات</option>
+              <option value="دراسة">دراسة</option>
+              <option value="تسوق">تسوق</option>
+              <option value="فواتير">فواتير</option>
+              <option value="ترفيه">ترفيه</option>
+              <option value="صحة">صحة</option>
+              <option value="راتب">راتب</option>
+              <option value="عمل إضافي">عمل إضافي</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </label>
+          <label>
+            <span>المبلغ (جنيه)</span>
+            <input type="number" id="transactionAmount" min="0.01" step="0.01" placeholder="0" required>
+          </label>
+        </div>
+        <button class="gold-btn submit-btn" type="submit">＋ إضافة العملية</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>سجل العمليات</h2>
+          <p>تقدري تعدلي أو تحذفي أي عملية</p>
+        </div>
+        <span class="count-badge" id="transactionCount">0 عملية</span>
+      </div>
+      <div id="transactionsList" class="transactions-list">
+        <p class="empty">لا توجد عمليات حتى الآن</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>ملخص الفترة</h2>
+          <p>نظرة سريعة على وضع ميزانيتك</p>
+        </div>
+      </div>
+      <div class="summary-grid">
+        <div><span>المتاح بعد التقسيمات</span><strong id="availableAmount">0 ج</strong></div>
+        <div><span>صافي الحركة</span><strong id="netMovement">0 ج</strong></div>
+        <div><span>الرصيد النهائي</span><strong id="finalBalance">0 ج</strong></div>
+      </div>
+      <p id="summaryMessage" class="summary-message">ابدئي بإضافة ميزانيتك لمتابعة أموالك.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>أرشيف الفترات السابقة</h2>
+          <p>كل الفترات اللي انتهت واتحفظت</p>
+        </div>
+        <span class="count-badge" id="archiveCount">0 فترة</span>
+      </div>
+      <div id="archiveList" class="archive-list">
+        <p class="empty">لا توجد فترات محفوظة</p>
+      </div>
+    </section>
+
+    <footer>فلوسي © <span id="currentYear"></span> — خططي لأموالك، وعيشي براحة.</footer>
+  </div>
+
+  <!-- نافذة تعديل العملية -->
+  <div class="modal" id="editModal">
+    <div class="modal-box">
+      <div class="modal-heading">
+        <h2>تعديل العملية</h2>
+        <button type="button" class="close-btn" id="closeEditModal">×</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        <label>
+          <span>نوع العملية</span>
+          <select id="editType">
+            <option value="expense">مصروف</option>
+            <option value="income">دخل إضافي</option>
+          </select>
+        </label>
+        <label>
+          <span>اسم العملية</span>
+          <input type="text" id="editTitle" required>
+        </label>
+        <label>
+          <span>التصنيف</span>
+          <select id="editCategory">
+            <option value="طعام">طعام</option>
+            <option value="مواصلات">مواصلات</option>
+            <option value="دراسة">دراسة</option>
+            <option value="تسوق">تسوق</option>
+            <option value="فواتير">فواتير</option>
+            <option value="ترفيه">ترفيه</option>
+            <option value="صحة">صحة</option>
+            <option value="راتب">راتب</option>
+            <option value="عمل إضافي">عمل إضافي</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </label>
+        <label>
+          <span>المبلغ (جنيه)</span>
+          <input type="number" id="editAmount" min="0.01" step="0.01" required>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="cancelEdit">إلغاء</button>
+          <button type="submit" class="gold-btn">حفظ التعديلات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
