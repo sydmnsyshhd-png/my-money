@@ -23,18 +23,25 @@
         <span class="muted">الفترة الحالية</span>
         <h2 id="periodName">لم يتم تحديد ميزانية</h2>
       </div>
-      <span class="period-badge" id="periodType">—</span>
+      <span class="period-badge" id="periodType" hidden></span>
     </section>
 
-    <section class="balance-card">
-      <p>الرصيد المتبقي</p>
-      <h2><span id="remainingBalance">0</span> <small>جنيه</small></h2>
-      <div class="balance-line">
-        <span>نسبة استخدام الميزانية</span>
-        <strong id="usagePercent">0%</strong>
+    <section class="balance-card" id="balanceCard">
+      <div class="balance-main">
+        <p>الرصيد المتبقي</p>
+        <h2><span id="remainingBalance">0</span> <small>جنيه</small></h2>
+        <div class="balance-line">
+          <span>نسبة استخدام الميزانية</span>
+          <strong id="usagePercent">0%</strong>
+        </div>
+        <div class="progress">
+          <div id="usageBar"></div>
+        </div>
       </div>
-      <div class="progress">
-        <div id="usageBar"></div>
+
+      <div class="balance-empty">
+        <p class="balance-empty-text">لسه مفيش ميزانية محددة، ابدئي بتحديد ميزانيتك الأساسية.</p>
+        <button type="button" class="gold-btn" id="startBudgetBtn">حددي ميزانيتك</button>
       </div>
     </section>
 
