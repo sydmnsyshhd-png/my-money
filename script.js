@@ -40,10 +40,17 @@ function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
+// أرقام لاتينية (0 1 2 ...) مع الحفاظ على النصوص العربية
+const DIGITS_LOCALE = "ar-EG-u-nu-latn";
+
 function money(value) {
-  return Number(value || 0).toLocaleString("ar-EG", {
+  return Number(value || 0).toLocaleString(DIGITS_LOCALE, {
     maximumFractionDigits: 2
   });
+}
+
+function latinDigits(value) {
+  return String(value).replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit));
 }
 
 function getNumber(id) {
@@ -164,8 +171,8 @@ document.getElementById("transactionForm").addEventListener("submit", event => {
     title,
     category,
     amount,
-    date: now.toLocaleDateString("ar-EG"),
-    time: now.toLocaleTimeString("ar-EG", {
+    date: now.toLocaleDateString(DIGITS_LOCALE),
+    time: now.toLocaleTimeString(DIGITS_LOCALE, {
       hour: "2-digit",
       minute: "2-digit"
     }),
@@ -198,8 +205,8 @@ function renderTransactions() {
       <div class="transaction-info">
         <strong>${escapeHTML(t.title)}</strong>
         <small>
-          ${escapeHTML(t.category)} • ${escapeHTML(t.date || "")}
-          ${t.time ? " • " + escapeHTML(t.time) : ""}
+          ${escapeHTML(t.category)} • ${escapeHTML(latinDigits(t.date || ""))}
+          ${t.time ? " • " + escapeHTML(latinDigits(t.time)) : ""}
         </small>
       </div>
 
@@ -321,13 +328,13 @@ document.getElementById("newPeriodBtn").addEventListener("click", () => {
 
   if (choice.trim() === "1") {
     type = "شهر";
-    name = `شهر جديد - ${new Date().toLocaleDateString("ar-EG", {
+    name = `شهر جديد - ${new Date().toLocaleDateString(DIGITS_LOCALE, {
       month: "long",
       year: "numeric"
     })}`;
   } else if (choice.trim() === "2") {
     type = "أسبوع";
-    name = `أسبوع جديد - ${new Date().toLocaleDateString("ar-EG")}`;
+    name = `أسبوع جديد - ${new Date().toLocaleDateString(DIGITS_LOCALE)}`;
   } else {
     alert("اختيار غير صحيح. اكتبي 1 أو 2.");
     return;
@@ -544,8 +551,12 @@ function renderAll() {
   document.getElementById("periodName").textContent =
     data.periodName || "لم يتم تحديد ميزانية";
 
-  document.getElementById("periodType").textContent =
-    data.periodType || "—";
+  const periodBadge = document.getElementById("periodType");
+  periodBadge.textContent = data.periodType || "";
+  periodBadge.hidden = !data.periodType;
+
+  const hasPeriod = Boolean(data.periodName) || budget.base > 0;
+  document.getElementById("balanceCard").classList.toggle("is-empty", !hasPeriod);
 
   document.getElementById("baseBudget").value = budget.base || "";
   document.getElementById("charity").value = budget.charity || 0;
@@ -556,6 +567,16 @@ function renderAll() {
   renderTransactions();
   renderArchive();
 }
+
+// زر الحالة الفارغة: يروح لفورم الميزانية
+document.getElementById("startBudgetBtn").addEventListener("click", () => {
+  document.getElementById("budgetForm").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  document.getElementById("baseBudget").focus({ preventScroll: true });
+});
 
 // تشغيل التطبيق
 document.getElementById("currentYear").textContent = new Date().getFullYear();
